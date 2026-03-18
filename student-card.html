@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生求职名片</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .card-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .card-content {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .label {
+            color: #888;
+            font-size: 0.85em;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin: 2px;
+            color: #555;
+        }
+
+        .tag.primary {
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+        }
+
+        .tag.success {
+            background: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+
+        .tag.warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: #d4a800;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .photo-section {
+            grid-column: 1;
+            grid-row: 1;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+        }
+
+        .photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 28px;
+            height: 28px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .photo-upload input {
+            display: none;
+        }
+
+        .name {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .core-tags {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .core-tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .core-tag.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .core-tag.success {
+            background: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+
+        .core-tag.warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: #d4a800;
+        }
+
+        .growth-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .growth-bar {
+            flex: 1;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .growth-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        .growth-text {
+            font-size: 0.8em;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .award-list {
+            list-style: none;
+        }
+
+        .award-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.85em;
+        }
+
+        .award-list li:last-child {
+            border-bottom: none;
+        }
+
+        .award-year {
+            color: #888;
+            font-size: 0.8em;
+            margin-right: 8px;
+        }
+
+        .project-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-name {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .project-desc {
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-section {
+                grid-column: 1;
+            }
+        }
+
+        .print-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .print-btn {
+                display: none;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header-title">🎓 大学生求职名片</h1>
+        
+        <div class="card-grid">
+            <div class="card photo-section">
+                <div class="photo-container">
+                    <div class="photo">
+                        <span id="photo-text">虞</span>
+                        <img id="photo-img" src="" alt="头像" style="display:none;">
+                    </div>
+                    <label class="photo-upload" for="photo-input">📷
+                        <input type="file" id="photo-input" accept="image/*">
+                    </label>
+                </div>
+                <div class="name">虞贵</div>
+                <div class="title">软件工程专业 · 本科生</div>
+                <div class="core-tags">
+                    <span class="core-tag primary">在校生</span>
+                    <span class="core-tag success">2028毕业</span>
+                </div>
+                <div class="growth-indicator">
+                    <span class="growth-text">成长值</span>
+                    <div class="growth-bar">
+                        <div class="growth-fill" style="width: 75%"></div>
+                    </div>
+                    <span class="growth-text">75%</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎓</div>
+                    <div class="card-title">校园背景</div>
+                </div>
+                <div class="card-content">
+                    <p><span class="label">学校：</span><span class="highlight">电子科技大学成都学院</span></p>
+                    <p><span class="label">学院：</span>计算机学院</p>
+                    <p><span class="label">专业：</span>软件工程</p>
+                    <p><span class="label">学历：</span>本科</p>
+                    <p><span class="label">预计毕业：</span>2028年6月</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">核心学习能力</div>
+                </div>
+                <div class="card-content">
+                    <p><span class="label">主修课程：</span></p>
+                    <div style="margin-top:5px">
+                        <span class="tag primary">数据结构</span>
+                        <span class="tag primary">算法设计</span>
+                        <span class="tag primary">操作系统</span>
+                        <span class="tag primary">计算机网络</span>
+                    </div>
+                    <p style="margin-top:12px"><span class="label">技术栈：</span></p>
+                    <div style="margin-top:5px">
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Vue</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📱</div>
+                    <div class="card-title">便捷联系方式</div>
+                </div>
+                <div class="card-content">
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <span>yugui@edu.cn</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">💬</div>
+                            <span>WeChat: yugui</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🔗</div>
+                            <span>GitHub: yugui</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏫</div>
+                    <div class="card-title">校园实践·经历</div>
+                </div>
+                <div class="card-content">
+                    <p><span class="highlight">2026.09 - 2027.06</span></p>
+                    <p>计算机学院学生会 · 技术部部长</p>
+                    <p style="font-size:0.8em;color:#888">组织技术沙龙、迎新晚会</p>
+                    
+                    <p style="margin-top:12px"><span class="highlight">2026.07 - 2026.08</span></p>
+                    <p>字节跳动 · 前端开发实习生</p>
+                    <p style="font-size:0.8em;color:#888">参与企业内部管理系统开发</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏆</div>
+                    <div class="card-title">竞赛·获奖成果</div>
+                </div>
+                <div class="card-content">
+                    <ul class="award-list">
+                        <li>
+                            <span class="award-year">2027</span>
+                            中国大学生计算机设计大赛 · 国家二等奖
+                        </li>
+                        <li>
+                            <span class="award-year">2026</span>
+                            蓝桥杯Java组 · 四川省二等奖
+                        </li>
+                        <li>
+                            <span class="award-year">2026</span>
+                            四川省大学生计算机应用大赛 · 三等奖
+                        </li>
+                        <li>
+                            <span class="award-year">2026</span>
+                            校级一等奖学金 (前10%)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <div class="card-header">
+                    <div class="card-icon">💻</div>
+                    <div class="card-title">学习项目成果</div>
+                </div>
+                <div class="card-content">
+                    <div class="project-item">
+                        <div class="project-name">📌 学习计划 (2027年度)</div>
+                        <div class="project-desc">① 深入学习微服务架构 ② 完成2个商业项目实战 ③ 备考软考中级证书 ④ 英语六级冲刺550+</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">📌 校园二手交易平台 (2027.03 - 2027.06)</div>
+                        <div class="project-desc">技术栈：Vue3 + SpringBoot + MySQL | 担任项目负责人，项目获校级创新创业大赛银奖</div>
+                    </div>
+                    <div class="project-item">
+                        <div class="project-name">📌 智能学习助手APP (2026.09 - 2026.12)</div>
+                        <div class="project-desc">技术栈：Flutter + Firebase | 参与前端开发，累计用户500+</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎨</div>
+                    <div class="card-title">兴趣爱好</div>
+                </div>
+                <div class="card-content">
+                    <div style="margin-bottom:10px">
+                        <span class="tag success">编程开发</span>
+                        <span class="tag success">开源贡献</span>
+                    </div>
+                    <div style="margin-bottom:10px">
+                        <span class="tag warning">篮球运动</span>
+                        <span class="tag warning">摄影</span>
+                    </div>
+                    <div>
+                        <span class="tag">阅读</span>
+                        <span class="tag">旅行</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: span 3;">
+                <div class="card-header">
+                    <div class="card-icon">💡</div>
+                    <div class="card-title">个人理念 · 学习感悟</div>
+                </div>
+                <div class="card-content">
+                    <div class="quote">
+                        "技术不仅是工具，更是解决问题的思维方式。在不断学习和实践中，我深刻体会到：<strong>保持好奇心 + 持续行动 = 持续成长</strong>。作为即将步入职场的大二学生，我期待在更广阔的平台上，将所学知识转化为实际价值。"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印/导出名片</button>
+    </div>
+
+    <script>
+        document.getElementById('photo-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = document.getElementById('photo-img');
+                    img.src = event.target.result;
+                    img.style.display = 'block';
+                    document.getElementById('photo-text').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
